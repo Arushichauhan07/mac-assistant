@@ -1,0 +1,50 @@
+body { margin: 0; }
+
+.mac{--bg:#f5f7fa;--panel:#e6ebf2;--card:#fff;--ink:#172033;--mute:#5b667a;--line:#ccd4e0;--blue:#1d5fd1;--green:#157a55;
+  display:flex;height:100vh;height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){.mac{--bg:#141a26;--panel:#1b2332;--card:#222c3e;--ink:#e8edf5;--mute:#a1adc2;--line:#35425a;--blue:#3d7be0;--green:#4cc696;color-scheme:dark}}
+.mac *{box-sizing:border-box}
+.mac h1{font-size:20px;margin:0}
+.mac button,.mac select,.mac textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.mac button{cursor:pointer}
+.mac button:disabled{opacity:.5;cursor:default}
+.mac :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mac .primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.mac aside{width:250px;flex:none;background:var(--panel);border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px}
+.mac nav{overflow:auto;display:flex;flex-direction:column;gap:2px}
+.mac nav button{flex:none;text-align:left;background:none;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mac nav button.active{background:var(--card)}
+.mac main{flex:1;min-width:0;display:flex;flex-direction:column}
+.mac header{display:flex;gap:12px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line)}
+.mac .menu{display:none}
+.mac .thread{flex:1;overflow:auto;padding:24px max(16px,calc((100% - 720px)/2))}
+.mac .empty{margin-top:8vh}
+.mac h2{font-size:28px;line-height:1.2;margin:0}
+.mac .starters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.mac .starters button{text-align:left;padding:14px}
+.mac .starters strong{display:block;color:var(--blue)}
+.mac .user{width:fit-content;max-width:80%;margin:0 0 18px auto;background:var(--blue);color:#fff;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mac small{display:block;opacity:.85}
+.mac .answer{margin-bottom:24px}
+.mac summary{cursor:pointer;color:var(--mute)}
+.mac .progress{display:flex;gap:10px;align-items:center;color:var(--mute)}
+.mac progress{flex:1;accent-color:var(--green)}
+.mac .steps{list-style:none;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.mac .steps li+li{border-top:1px solid var(--line)}
+.mac .steps label{display:flex;gap:12px;padding:12px 14px;cursor:pointer;align-items:flex-start}
+.mac .steps input{margin-top:5px;accent-color:var(--green)}
+.mac .tried strong{color:var(--green)}
+.mac .feedback{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mac .thinking{color:var(--mute)}
+.mac footer{padding:12px max(16px,calc((100% - 720px)/2)) calc(16px + env(safe-area-inset-bottom,0px))}
+.mac .composer{display:flex;gap:8px;align-items:flex-end}
+.mac textarea{flex:1;min-width:0;resize:none}
+.mac .error{color:#d0453a;margin:0 0 8px}
+.mac .chip{margin:0 0 8px}
+@media(max-width:700px){
+  .mac aside{display:none;position:fixed;inset:0 25% 0 0;width:auto;z-index:5}
+  .mac aside.open{display:flex}
+  .mac .menu{display:block}
+  .mac aside.open+main header{position:relative;z-index:6;justify-content:flex-end}
+  .mac aside.open+main header label{display:none}
+}
