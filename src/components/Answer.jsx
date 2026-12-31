@@ -1,22 +1,38 @@
-import StepList from "./StepList";
+
 import Feedback from "./Feedback";
 
-export default function Answer({ msg, onToggle, onFeedback, onEscalate }) {
+export default function Answer({ msg, onFeedback }) {
   return (
     <div className="answer">
-      {msg.checks?.length > 0 && (
+      <p>{msg.text}</p>
+
+      {msg.citations?.length > 0 && (
         <details>
-          <summary>What the assistant checked</summary>
-          <ul>{msg.checks.map((c) => <li key={c}>{c}</li>)}</ul>
+          <summary>Sources</summary>
+
+          <ul>
+            {msg.citations.map((citation, index) => (
+              <li key={citation.document_id || index}>
+                <strong>
+                  {citation.title || "Reference"}
+                </strong>
+
+                {citation.snippet && (
+                  <p>{citation.snippet}</p>
+                )}
+              </li>
+            ))}
+          </ul>
         </details>
       )}
-      <p>{msg.text}</p>
-      {msg.steps?.length > 0 && (
-        <>
-          <StepList msg={msg} onToggle={onToggle} />
-          <Feedback msg={msg} onFeedback={onFeedback} onEscalate={onEscalate} />
-        </>
+
+      {msg.ticket && (
+        <p>
+          IT Support escalation reference: {msg.ticket}
+        </p>
       )}
+
+      <Feedback msg={msg} onFeedback={onFeedback} />
     </div>
   );
 }
